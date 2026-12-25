@@ -5,7 +5,7 @@ Developed a strategic health dashboard to monitor a portfolio of 1,300+ heavy in
 
 ## 🛠️ Technical Achievements
 - **Strategic Performance Quadrant:** Engineered a visualisation mapping SPI vs. CPI to isolate systemic risks across 1,300 records.
-- **Risk Distribution Modeling:** Programmatically categorised the portfolio into tiered risk levels (Critical, Alert, On-Target) to optimise resource allocation.
+- **Risk Distribution Modelling:** Programmatically categorised the portfolio into tiered risk levels (Critical, Alert, On-Target) to optimise resource allocation.
 - **Predictive Analytics:** Deployed a Random Forest Regressor to forecast actual task durations with a **Mean Absolute Error (MAE) of 29.79 days**.
 - **Optimism Bias Quantification:** Identified a systemic 60.1-day underestimation in 30-day task baselines, providing a data-driven "Correction Factor" to ensure project credibility.
 
