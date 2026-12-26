@@ -1,15 +1,19 @@
-# 🏗️ Cheatsheet: Strategic Infrastructure Analytics
+# Cheatsheet: Infrastructure Analytics
 
-## 1. Professional Metrics
-| Metric | Logic | Strategic Meaning |
-| :--- | :--- | :--- |
-| **SPI** | Planned / Actual Time | Efficiency of the schedule. Target is > 1.0. |
-| **CPI** | Planned / Actual Cost | Efficiency of the budget. Target is > 1.0. |
-| **MAE** | Prediction Error | **29.79 Days:** The margin of error for our "Realistic" forecast. |
+## Measures
 
-## 2. The "Curve" vs "Cloud" (Pro Interview Answer)
-*Question: "Why do your SPI and CPI points form a curve instead of a random cloud?"*
-*Answer:* "In this specific simulation, I utilised a fixed random seed (42) for both duration and cost slippage to ensure **perfect reproducibility**. This created a mathematical dependency that reveals the 'Efficiency Frontier' of the project. In a raw real-world dataset, these would appear as a cloud, but the **Quadrant Logic** (Bottom-Left = Danger) remains the same."
+| Measure | In this project | Meaning |
+|---|---|---|
+| Schedule ratio (labelled SPI) | Planned ÷ actual duration | Below 1.0 means the task ran late |
+| Cost ratio (labelled CPI) | Planned ÷ actual cost | Below 1.0 means the task went over budget |
+| MAE | Average size of the prediction errors | 8.0 days for the Random Forest with the correct columns |
 
-## 3. Executive Pitch
-> "I built a system that moves beyond 'status reporting' and into 'predictive risk management.' By mapping 1,300 tasks into a **Strategic Performance Quadrant**, I identified a systemic 60-day gap between planned and actual durations. This allows me to provide senior stakeholders with **evidence-based baselines**, protecting the critical path of heavy engineering projects."
+In standard earned value, SPI = EV ÷ PV and CPI = EV ÷ AC, measured at a status date.
+
+## Why do the SPI and CPI points form a curve?
+
+The random seed was reset to 42 before simulating both time and cost, so both used the same sequence of random numbers. The curve comes from the code and says nothing about project performance. Separate seeds give a cloud of points.
+
+## Summary
+
+The project uses 1,300 planned tasks with simulated outcomes. The original model used equipment units by mistake and did worse than guessing the average. With the correct columns, the error falls from 29.8 to 8.0 days, and a simple correction factor does just as well.
