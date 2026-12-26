@@ -10,9 +10,9 @@
 
 In standard earned value, SPI = EV ÷ PV and CPI = EV ÷ AC, measured at a status date.
 
-## Why do the SPI and CPI points form a curve?
+## Why did the SPI and CPI points once form a curve?
 
-The random seed was reset to 42 before simulating both time and cost, so both used the same sequence of random numbers. The curve comes from the code and says nothing about project performance. Separate seeds give a cloud of points.
+In the first version, the random seed was reset to 42 before simulating both time and cost, so both used the same sequence of random numbers. The curve comes from the code and says nothing about project performance. The corrected notebook uses separate seeds, which gives a cloud of points.
 
 ## Summary
 

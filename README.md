@@ -2,7 +2,7 @@
 
 A Python practice project on 1,300 planned construction tasks. It looks at schedule and cost performance, and at how well task durations can be forecast.
 
-> **Correction, December 2026:** earlier versions of this README reported a 60.1-day optimism bias and a forecast error of 29.79 days as findings. Both came from a column selection error, explained below. The notebook still contains the original code, and a corrected version is in progress.
+> **Correction, December 2026:** earlier versions of this README reported a 60.1-day optimism bias and a forecast error of 29.79 days as findings. Both came from a column selection error, explained below. The notebook has now been corrected.
 
 ## The data
 
@@ -19,11 +19,11 @@ The results show how the method works. They are not evidence about real projects
 2. Simulates actual durations and costs
 3. Calculates planned ÷ actual ratios for time and cost, labelled SPI and CPI
 4. Groups tasks into Critical, Stakeholder Alert and On Target
-5. Trains a Random Forest to predict actual duration
+5. Compares a Random Forest with simpler ways of predicting duration
 
 ## What went wrong
 
-The model was meant to use planned duration and planned cost. The code picked columns by position (`iloc[:, [3, 4]]`), which returned **equipment units** and cost instead.
+The model was meant to use planned duration and planned cost. The original code picked columns by position (`iloc[:, [3, 4]]`), which returned **equipment units** and cost instead.
 
 | Method | Average error (MAE) |
 |---|---|
@@ -40,8 +40,8 @@ The average gap between planned and simulated duration is **10.5 days**, or abou
 ## Limitations
 
 - SPI and CPI here are simple ratios for finished tasks. True earned value needs planned value, earned value and actual cost at a status date.
-- Time and cost use the same random seed, so they rise and fall together. The curve in the SPI and CPI chart is caused by that.
-- The notebook replaces the dataset's original risk levels with its own categories.
+- Time and cost are simulated independently. On real projects they are often linked.
+- The dataset's columns look unrelated to each other, which suggests it was generated.
 
 ## Running it
 
